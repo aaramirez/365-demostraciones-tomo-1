@@ -1,0 +1,11 @@
+# 365 demostraciones · Tomo 1: de la lógica a la probabilidad avanzada
+
+> Una demostración por día durante un año, en orden: cada una usa solo las anteriores. Empieza con la lógica y pasa por conjuntos, números, análisis, medida e integral hasta las leyes de los grandes números, el teorema central del límite, las martingalas y el movimiento browniano.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/365-demostraciones-tomo-1/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/365-demostraciones-tomo-1/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/365-demostraciones-tomo-1/temario.md)
