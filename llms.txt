@@ -9,3 +9,7 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/365-demostraciones-tomo-1/temario.md)
+
+## Parte 1 · Lógica y primeras demostraciones
+
+- [01. Las reglas](https://aaramirez.github.io/365-demostraciones-tomo-1/01-las-reglas.md)
