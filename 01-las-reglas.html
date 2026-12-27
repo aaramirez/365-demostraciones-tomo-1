@@ -28,7 +28,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="layout">
 <nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
 <main>
-<header class="page-head"><span class="num">CAPÍTULO 01 DE 52</span><h1>Las reglas · días 1 a 8</h1><p class="lede">Antes de demostrar algo hay que saber qué cuenta como demostración. Este capítulo fija las reglas del juego (proposiciones, conectivos, cuantificadores, reglas de inferencia) y con ellas resuelve los días 1 a 7, del contrarrecíproco a la negación de un «para todo». Cada solución viene en cuatro capas: una figura, un laboratorio, la lista formal y la versión en Lean, que comprueba una computadora.</p><p class="descargas"><a href="01-las-reglas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 52</span><h1>Las reglas · días 1 a 8</h1><p class="lede">Antes de demostrar algo hay que saber qué cuenta como demostración. Este capítulo fija las reglas del juego (proposiciones, conectivos, cuantificadores, reglas de inferencia) y con ellas resuelve los días 1 a 8, del contrarrecíproco al orden de los cuantificadores. Cada solución viene en cuatro capas: una figura, un laboratorio, la lista formal y la versión en Lean, que comprueba una computadora.</p><p class="descargas"><a href="01-las-reglas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
 <p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
 <section><div class="prose"><p>Una alarma de casa promete: «si alguien abre la puerta, la alarma suena». Una noche la alarma no sonó. ¿Alguien abrió la puerta? Casi todo el mundo responde enseguida que no, y tiene razón. Pero ¿por qué tiene razón? Y si la alarma sí sonó, ¿podemos concluir que alguien abrió la puerta? Aquí ya no hay acuerdo: puede haberla disparado un gato.</p><p>Este capítulo convierte esas intuiciones en las reglas con que se juzgan los 365 días del libro.</p><p><b>Cómo se usa el capítulo.</b> Primero viene la <b>teoría de apoyo</b>: las definiciones y las reglas, que no cuentan como día. Después vienen los <b>problemas</b>: el enunciado de cada día, su nivel, los días anteriores que puede usar y la técnica, que se ve solo si la pides. Intenta cada uno en papel antes de seguir. Al final están las <b>soluciones</b>, siempre disponibles, cada una en cuatro capas:</p><ol class="steps"><li><span><b>Visual</b>: una figura con la idea y un párrafo que la explica.</span></li><li><span><b>Interactiva</b>: un laboratorio. <i>La tabla</i> deja quitar hipótesis para ver qué falla; <i>Paso a paso</i> recorre la demostración línea por línea.</span></li><li><span><b>Formal</b>: una lista numerada en la que cada línea tiene su justificación.</span></li><li><span><b>En Lean</b>: la misma demostración escrita para <b>Lean</b> (un <i>proof assistant</i>, asistente de demostración), un programa que la revisa y no acepta ningún paso sin justificar. Para aprenderlo desde cero está el curso <a href="https://aaramirez.github.io/lean/01-primer-contacto.html" target="_blank" rel="noopener">Lean: demostraciones que se compilan</a>; aquí basta con leer el código al lado de la lista formal.</span></li></ol></div></section>
 <section><h2>Teoría de apoyo</h2><div class="prose"><h3>Proposiciones y conectivos</h3></div><div class="enunciado enunciado-definicion" id="def-proposicion"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(proposición)</span></p><p>Una <b>proposición</b> (<i>proposition</i>) es una afirmación que es verdadera o falsa, sin término medio. Sus dos <b>valores de verdad</b> (<i>truth values</i>) se escriben V y F.</p></div><div class="prose"><p>«7 es primo» es una proposición (verdadera), y «2 + 2 = 5» también (falsa). En cambio, «¿llueve?» no lo es, porque es una pregunta, y «x &gt; 3» tampoco mientras no se diga quién es x.</p><p>Las letras P, Q y R representan proposiciones cualesquiera. Con ellas se arman proposiciones más grandes mediante cinco <b>conectivos</b> (<i>connectives</i>):</p></div><div class="enunciado enunciado-definicion" id="def-conectivos"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(conectivos)</span></p><p>Para proposiciones P y Q:</p><ul><li><b>negación</b> (<i>negation</i>) ¬P, «no P»: es V cuando P es F;</li><li><b>conjunción</b> (<i>conjunction</i>) P ∧ Q, «P y Q»: es V solo cuando las dos son V;</li><li><b>disyunción</b> (<i>disjunction</i>) P ∨ Q, «P o Q»: es V cuando al menos una es V (el «o» incluyente);</li><li><b>implicación</b> (<i>implication</i>) P ⇒ Q, «si P, entonces Q»: es F solo cuando P es V y Q es F. A P se le llama <b>antecedente</b> y a Q <b>consecuente</b>;</li><li><b>bicondicional</b> (<i>biconditional</i>) P ⇔ Q, «P si y solo si Q»: es V cuando P y Q tienen el mismo valor.</li></ul></div><div class="prose"><p>La <b>tabla de verdad</b> (<i>truth table</i>) de una fórmula tiene una fila por cada forma de dar valores a sus letras: 4 filas con dos letras, 8 con tres. Estas son las de los conectivos:</p><div class="tbl"><table><thead><tr><th>P</th><th>Q</th><th>¬P</th><th>P ∧ Q</th><th>P ∨ Q</th><th>P ⇒ Q</th><th>P ⇔ Q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr><tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td></tr><tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td></tr></tbody></table></div></div><div class="enunciado enunciado-ejemplo"><p class="enunciado-t"><b>Ejemplo 1.3</b></p><p>La alarma: P es «alguien abre la puerta» y Q es «la alarma suena». La promesa P ⇒ Q solo se rompe en la segunda fila: alguien abrió y la alarma calló. Si nadie abrió (filas 3 y 4), la promesa no se rompe, suene o no suene la alarma.</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 1.4</b></p><p>La implicación no habla de causas. «Si 2 + 2 = 5, entonces la Luna es de queso» es verdadera, porque el antecedente es falso: una implicación solo promete algo cuando el antecedente se cumple.</p></div><div class="prose"><h3>Equivalencia, tautología y contradicción</h3></div><div class="enunciado enunciado-definicion" id="def-equivalencia"><p class="enunciado-t"><b>Definición 1.5</b> <span class="nombre">(equivalencia lógica)</span></p><p>Dos fórmulas A y B son <b>equivalentes</b> (<i>logically equivalent</i>) si tienen el mismo valor en todas las filas de su tabla de verdad. Una <b>tautología</b> (<i>tautology</i>) es una fórmula que vale V en todas las filas, y una <b>contradicción</b> (<i>contradiction</i>) es una que vale F en todas.</p></div><div class="prose"><p>Por ejemplo, P ∨ ¬P es una tautología y P ∧ ¬P es una contradicción. En cambio, P ∧ Q y P no son equivalentes: en la fila P = V, Q = F, la primera es F y la segunda es V.</p><p>A y B son equivalentes justo cuando A ⇔ B es una tautología, y también cuando A ⇔ B se demuestra sin hipótesis con las reglas de abajo. Por eso un «A equivale a B» se resuelve de dos maneras: con la tabla, como la figura y el laboratorio de cada día, o con las reglas, como la capa formal y Lean.</p><p>En una demostración se llama <b>contradicción</b> a tener al mismo tiempo una proposición R y su negación ¬R.</p><h3>Cuantificadores</h3></div><div class="enunciado enunciado-definicion" id="def-cuantificadores"><p class="enunciado-t"><b>Definición 1.6</b> <span class="nombre">(cuantificadores)</span></p><p>Sea P(x) una afirmación sobre un elemento x de un conjunto fijo, el <b>universo</b> (<i>domain of discourse</i>). El <b>cuantificador universal</b> (<i>universal quantifier</i>) ∀x P(x), «para todo x, P(x)», es V si P(x) vale para cada elemento. El <b>cuantificador existencial</b> (<i>existential quantifier</i>) ∃x P(x), «existe x con P(x)», es V si P(x) vale para al menos uno. Ese elemento es un <b>testigo</b> (<i>witness</i>).</p></div><div class="prose"><p>En el universo {1, 2, 3, 4}, «∃x, x &gt; 3» es V, con testigo 4, y «∀x, x es par» es F: el 1 falla. Un ∀ sobre un universo infinito no se puede revisar caso por caso, y por eso los cuantificadores tienen reglas propias.</p><h3>Reglas de inferencia</h3><p>Una <b>regla de inferencia</b> (<i>rule of inference</i>) autoriza a escribir una línea nueva a partir de otras ya escritas. Este libro admite sin demostrar las reglas de la lógica <b>clásica</b> (<i>classical logic</i>) de primer orden. Son estas:</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 604" role="img" aria-label="Diez fichas con reglas de inferencia, cada una con sus premisas sobre una raya y la conclusión debajo: modus ponens, introducción y eliminación de la conjunción, introducción de la disyunción, eliminación de la disyunción por casos, introducción de la implicación, introducción de la negación, doble negación (marcada como clásica), eliminación del para todo e introducción del existe." style="max-width:676px;margin:0 auto">
@@ -242,6 +242,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-1"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-1"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-1"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-1"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-1"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-1"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-1"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-1"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -330,6 +332,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-2"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-2"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-2"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-2"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-2"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-2"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-2"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-2"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -427,6 +431,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-3"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-3"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-3"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-3"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-3"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-3"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-3"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-3"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -516,6 +522,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-4"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-4"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-4"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-4"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-4"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-4"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-4"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-4"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -573,6 +581,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-5"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-5"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-5"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-5"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-5"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-5"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-5"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-5"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -644,6 +654,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-6"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-6"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-6"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-6"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-6"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-6"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-6"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-6"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -742,6 +754,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 [id="01-lab-7"] tr.mal td{background:var(--warm-soft)}
 [id="01-lab-7"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
 [id="01-lab-7"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-7"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-7"] .d-t td.v button{color:var(--good);border-color:var(--good)}
 [id="01-lab-7"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [id="01-lab-7"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
 [id="01-lab-7"] .d-uni button.si{border-color:var(--good);color:var(--good)}
@@ -785,8 +799,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="ln">    exact h ⟨x, hx⟩</span>
 <span class="ln">  · intro h hex</span>
 <span class="ln">    cases hex with</span>
-<span class="ln">    | intro x hx =&gt; exact h x hx</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>{α : Type}</code> es el universo y <code>P : α → Prop</code> da una proposición por elemento. Los dos <code>Classical.byContradiction</code> son los absurdos de las líneas 2 y 4. <code>apply h</code> vale la pena mirarlo: si la meta es <code>False</code> y <code>h</code> dice «∀x P(x) lleva a <code>False</code>», basta demostrar ∀x P(x). Es la contradicción de la línea 9, puesta al principio. <code>intro x</code> es la generalización: introduce un elemento sin decir nada de él (líneas 3 y 19). <code>⟨x, hx⟩</code> arma un ∃ con su testigo (líneas 5 y 21) y <code>cases h with | intro x hx</code> lo desarma (líneas 13 y 27).</p><h3>Día 8. El orden de los cuantificadores</h3><p>La solución del día 8 todavía no está escrita: este piloto llega hasta el día 7.</p></div></section>
-<section><h2>Para practicar</h2><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Los siete días en Lean, sin instalar nada</h3></div><ol class="steps"><li><span>Abre <a href="https://live.lean-lang.org/" target="_blank" rel="noopener">live.lean-lang.org</a>, el editor de Lean en el navegador. No pide registro.</span></li><li><span>Borra el ejemplo, copia el bloque Lean del día 1 con el botón «Copiar» y pégalo. A la derecha, el panel <i>Lean Infoview</i> debe quedar sin errores.</span></li><li><span>Pon el cursor al final de cada línea de <code>dia001_equivalencia</code> y mira el panel: muestra las suposiciones con su nombre y, después de <code>⊢</code>, lo que falta demostrar. Compáralo con <i>Paso a paso</i> en el laboratorio del día 1.</span></li><li><span>Borra la línea <code>apply Classical.byContradiction</code> y mira el error.</span></li><li><span>Repite con los días 3 y 7. Agrega al final <code>#print axioms dia003_de_morgan_o</code> y <code>#print axioms dia003_de_morgan_y</code>.</span></li></ol><p>Qué observar: el panel de Lean es el mismo que el recuadro «Falta demostrar» del laboratorio. <code>#print axioms</code> dice que <code>dia003_de_morgan_o</code> no usa ningún axioma, mientras que <code>dia003_de_morgan_y</code> usa <code>Classical.choice</code>, que es lo clásico de la línea 2. Sin <code>Classical.byContradiction</code>, la vuelta del día 1 no cierra.</p></div></section>
+<span class="ln">    | intro x hx =&gt; exact h x hx</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>{α : Type}</code> es el universo y <code>P : α → Prop</code> da una proposición por elemento. Los dos <code>Classical.byContradiction</code> son los absurdos de las líneas 2 y 4. <code>apply h</code> vale la pena mirarlo: si la meta es <code>False</code> y <code>h</code> dice «∀x P(x) lleva a <code>False</code>», basta demostrar ∀x P(x). Es la contradicción de la línea 9, puesta al principio. <code>intro x</code> es la generalización: introduce un elemento sin decir nada de él (líneas 3 y 19). <code>⟨x, hx⟩</code> arma un ∃ con su testigo (líneas 5 y 21) y <code>cases h with | intro x hx</code> lo desarma (líneas 13 y 27).</p><h3>Día 8. El orden de los cuantificadores</h3><p><b>Visual.</b></p></div><figure class="fig fig-comparacion" id="01-dia-8"><div class="lienzo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-label="Dos cuadrículas de 3 por 3 con filas x1 a x3 y columnas y1 a y3. A la izquierda la fila de x2 está llena: existe x para todo y, y por eso cada columna tiene una marca. A la derecha las marcas están en la diagonal, x igual a y: cada columna tiene su marca, pero ninguna fila está llena, así que el recíproco falla." style="max-width:640px;margin:0 auto"><text x="187" y="22" class="t" text-anchor="middle" style="font-size:14px;font-weight:700;fill:var(--accent)">∃x ∀y P(x, y)</text><text x="187" y="40" class="t" text-anchor="middle" style="font-size:12px;fill:var(--muted)">una fila llena</text><text x="437" y="22" class="t" text-anchor="middle" style="font-size:14px;font-weight:700">∀y ∃x P(x, y)</text><text x="437" y="40" class="t" text-anchor="middle" style="font-size:12px;fill:var(--muted)">diagonal, «x = y»</text><text x="169.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y1</text><text x="207.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y2</text><text x="245.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y3</text><text x="138" y="98.0" class="t" text-anchor="end" style="font-size:13px">x1</text><rect x="150" y="74" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="188" y="74" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="226" y="74" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><text x="138" y="136.0" class="t" text-anchor="end" style="font-size:13px">x2</text><rect x="150" y="112" width="38" height="38" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.2"/><text x="169.0" y="137.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><rect x="188" y="112" width="38" height="38" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.2"/><text x="207.0" y="137.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><rect x="226" y="112" width="38" height="38" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.2"/><text x="245.0" y="137.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><text x="138" y="174.0" class="t" text-anchor="end" style="font-size:13px">x3</text><rect x="150" y="150" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="188" y="150" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="226" y="150" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="148" y="110" width="118" height="42" rx="4" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text x="169.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="207.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="245.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="138" y="210" class="t" text-anchor="end" style="font-size:11px;fill:var(--muted)">¿✓ en la columna?</text><text x="399.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y1</text><text x="437.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y2</text><text x="475.0" y="64" class="t" text-anchor="middle" style="font-size:13px">y3</text><text x="368" y="98.0" class="t" text-anchor="end" style="font-size:13px">x1</text><rect x="380" y="74" width="38" height="38" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.2"/><text x="399.0" y="99.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><rect x="418" y="74" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="456" y="74" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><text x="368" y="136.0" class="t" text-anchor="end" style="font-size:13px">x2</text><rect x="380" y="112" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="418" y="112" width="38" height="38" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.2"/><text x="437.0" y="137.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><rect x="456" y="112" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><text x="368" y="174.0" class="t" text-anchor="end" style="font-size:13px">x3</text><rect x="380" y="150" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="418" y="150" width="38" height="38" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/><rect x="456" y="150" width="38" height="38" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.2"/><text x="475.0" y="175.0" class="t" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--good)">✓</text><text x="399.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="437.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="475.0" y="210" class="t" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--good)">sí</text><text x="187" y="272" class="t" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:var(--good)">⇒ cada columna tiene ✓</text><text x="437" y="272" class="t" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:var(--warm)">⇐ falla: no hay fila llena</text><line x1="290" y1="60" x2="290" y2="285" style="stroke:var(--line);stroke-width:1.2"/></svg></div><figcaption><b>Una fila llena contra una marca por columna.</b> Cada casilla dice si vale P(x, y). A la izquierda, la fila de x2 está llena: ese x sirve para todos los y, y por eso cada columna tiene su marca. A la derecha, con la diagonal «x = y», cada columna tiene su marca, pero ninguna fila está llena: el recíproco falla.</figcaption></figure><div class="prose"><p>Escribe P(x, y) en una cuadrícula: filas para los x, columnas para los y, y una marca donde P vale. ∃x ∀y P(x, y) dice que <b>una fila está llena</b>: hay un x que sirve para todos los y a la vez. ∀y ∃x P(x, y) dice algo más débil, que <b>cada columna tiene alguna marca</b>: para cada y hay un x, que puede cambiar de una columna a otra. Una fila llena pone una marca en cada columna, así que la primera implica la segunda. Al revés no: «toda persona tiene una madre» (cada columna tiene su marca) no dice que «hay alguien que es madre de todos» (una fila llena). En la cuadrícula, la diagonal es el contraejemplo. El orden de los cuantificadores importa, y vuelve con fuerza en el análisis: la continuidad uniforme se distingue de la continuidad solo en que pone el ∃δ antes del ∀x.</p><p><b>Interactiva.</b></p></div><div class="lab" id="01-lab-8"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Filas llenas y columnas con marca</h3></div><p class="hint">Toca casillas para cambiar P(x, y). Llena una fila y mira las columnas; después arma la diagonal y busca otra cuadrícula que también sea un contraejemplo.</p><style>
+[id="01-lab-8"] .d-tabs{margin:0 0 12px}
+[id="01-lab-8"] .d-panel[hidden]{display:none}
+[id="01-lab-8"] .d-caja{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+[id="01-lab-8"] table{width:auto;min-width:100%;border-collapse:collapse;font:600 .86rem var(--f-mono)}
+[id="01-lab-8"] th,[id="01-lab-8"] td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="01-lab-8"] th{color:var(--muted);font-weight:700;background:var(--card)}
+[id="01-lab-8"] th.off,[id="01-lab-8"] td.off{opacity:.35}
+[id="01-lab-8"] td.v{color:var(--good)} [id="01-lab-8"] td.f{color:var(--warm)}
+[id="01-lab-8"] tr.act td{background:var(--accent-soft)}
+[id="01-lab-8"] tr.mal td{background:var(--warm-soft)}
+[id="01-lab-8"] .d-hips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font:600 .9rem var(--f-mono)}
+[id="01-lab-8"] .d-hips label{display:flex;gap:6px;align-items:center;cursor:pointer}
+[id="01-lab-8"] .d-t td button{min-width:34px;padding:2px 6px;font:700 .95rem var(--f-mono)}
+[id="01-lab-8"] .d-t td.v button{color:var(--good);border-color:var(--good)}
+[id="01-lab-8"] .d-uni{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+[id="01-lab-8"] .d-uni button{min-width:64px;font-family:var(--f-mono)}
+[id="01-lab-8"] .d-uni button.si{border-color:var(--good);color:var(--good)}
+[id="01-lab-8"] .d-uni button.no{border-color:var(--warm);color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-8"] .d-uni button.testigo{outline:3px solid var(--accent);outline-offset:2px}
+[id="01-lab-8"] .d-lineas{list-style:none;margin:10px 0;padding:0;font-size:.92rem;max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+[id="01-lab-8"] .d-lineas li{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--line);min-height:30px}
+[id="01-lab-8"] .d-lineas li.fut{opacity:.35}
+[id="01-lab-8"] .d-lineas li.cur{background:var(--accent-soft)}
+[id="01-lab-8"] .d-num{flex:0 0 2.4em;text-align:right;padding:5px 8px 5px 0;color:var(--muted);font:600 .8rem var(--f-mono)}
+[id="01-lab-8"] .d-barra{flex:0 0 14px;border-left:2px solid var(--accent);opacity:.55}
+[id="01-lab-8"] .d-txt{flex:1 1 auto;min-width:0;padding:5px 8px}
+[id="01-lab-8"] .d-lineas li.abre .d-txt{border-top:2px solid var(--accent)}
+[id="01-lab-8"] .d-txt b{font-family:var(--f-mono)}
+[id="01-lab-8"] .d-txt small{display:block;color:var(--muted)}
+[id="01-lab-8"] .d-estado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:640px){[id="01-lab-8"] .d-estado{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-8"] .d-estado>div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+[id="01-lab-8"] .d-rot{display:block;font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+[id="01-lab-8"] .d-estado code{white-space:pre-wrap;word-break:break-word}
+</style>
+<div class="btns d-tabs"><button type="button" data-p="t" aria-pressed="true">La tabla</button><button type="button" data-p="p" aria-pressed="false">Paso a paso</button></div>
+<div class="d-panel" data-p="t"><div class="opciones"><label>Elementos del universo<select class="d-n"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label></div><div class="btns"><button type="button" class="d-diag">Diagonal: P(x, y) es «x = y»</button><button type="button" class="d-vaciar">Vaciar</button></div><p class="hint">Toca una casilla para cambiar si P(x, y) vale (✓) o no (·).</p><p class="hint">Las filas son los x y las columnas los y. Al empezar, la fila de x2 está llena.</p><div class="d-caja"><table class="d-t"></table></div><div class="readout texto d-out1" aria-live="polite"></div></div>
+<div class="d-panel" data-p="p" hidden><div class="opciones"><label>Demostración<select class="d-prueba"><option value="0">∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y)</option><option value="1">El recíproco es falso</option></select></label></div><div class="btns"><button type="button" class="d-ini">⏮ Inicio</button><button type="button" class="d-ant">◀ Anterior</button><button type="button" class="d-sig">Siguiente ▶</button><button type="button" class="d-fin">Final ⏭</button></div><ol class="d-lineas" aria-live="polite"></ol><div class="d-estado"><div><span class="d-rot">Suposiciones abiertas</span><div class="d-sup"></div></div><div><span class="d-rot">Falta demostrar</span><div class="d-falta"></div></div><div><span class="d-rot">En Lean</span><div class="d-lean"></div></div><div><span class="d-rot">Justificación</span><div class="d-just"></div></div></div></div></div><div class="prose"><p><b>Formal.</b></p><p><b>∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y)</b></p><div class="tbl"><table><thead><tr><th>Línea</th><th>Afirmación</th><th>Justificación</th></tr></thead><tbody><tr><td>1</td><td>│ ∃x ∀y P(x, y)</td><td>Hipótesis</td></tr><tr><td>2</td><td>│ │ Sea b un elemento cualquiera.</td><td>Generalización: b no aparece en la hipótesis</td></tr><tr><td>3</td><td>│ │ │ Sea a tal que ∀y P(a, y).</td><td>Eliminación de ∃, línea 1</td></tr><tr><td>4</td><td>│ │ │ P(a, b)</td><td>Eliminación de ∀, línea 3</td></tr><tr><td>5</td><td>│ │ │ ∃x P(x, b)</td><td>Introducción de ∃, línea 4, con testigo a</td></tr><tr><td>6</td><td>│ │ ∃x P(x, b)</td><td>Eliminación de ∃, líneas 3 a 5: la conclusión no menciona a</td></tr><tr><td>7</td><td>│ ∀y ∃x P(x, y)</td><td>Generalización, líneas 2 a 6</td></tr><tr><td>8</td><td>∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y)</td><td>Introducción de ⇒, líneas 1 a 7</td></tr></tbody></table></div><p><b>El recíproco es falso</b></p><div class="tbl"><table><thead><tr><th>Línea</th><th>Afirmación</th><th>Justificación</th></tr></thead><tbody><tr><td>9</td><td>Sea el universo {1, 2} y P(x, y) la afirmación «x = y».</td><td>Se elige un caso particular (un contraejemplo)</td></tr><tr><td>10</td><td>Para cada y vale P(y, y), así que ∀y ∃x P(x, y) es verdadera.</td><td>Introducción de ∃ con testigo y, y generalización</td></tr><tr><td>11</td><td>P(1, 2) es falsa y P(2, 1) es falsa.</td><td>Definición de P en la línea 9</td></tr><tr><td>12</td><td>Para todo x existe y con ¬P(x, y): ningún x cumple ∀y P(x, y).</td><td>Línea 11, revisando los dos elementos del universo</td></tr><tr><td>13</td><td>∃x ∀y P(x, y) es falsa.</td><td>«Negar cuantificadores» (día 7) dos veces, línea 12</td></tr><tr><td>14</td><td>En este caso ∀y ∃x P(x, y) es verdadera y ∃x ∀y P(x, y) es falsa: el recíproco falla.</td><td>Líneas 10 y 13, definición de ⇒</td></tr></tbody></table></div><p>La primera parte no usa nada clásico. En la línea 6, la eliminación de ∃ deja salir ∃x P(x, b) de la caja porque esa conclusión no menciona a. En la segunda parte, el día 7 convierte «no existe x que cumpla para todo y» en «para todo x existe un y que falla», que es lo que se revisa en la línea 12.</p><p><b>En Lean.</b></p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">theorem dia008_orden {α β : Type} (P : α → β → Prop) :</span>
+<span class="ln">    (∃ x, ∀ y, P x y) → ∀ y, ∃ x, P x y := by</span>
+<span class="ln">  intro h y</span>
+<span class="ln">  cases h with</span>
+<span class="ln">  | intro x hx =&gt; exact ⟨x, hx y⟩</span>
+<span class="ln"></span>
+<span class="ln">theorem dia008_reciproco :</span>
+<span class="ln">    ¬ ∀ P : Bool → Bool → Prop, (∀ y, ∃ x, P x y) → ∃ x, ∀ y, P x y := by</span>
+<span class="ln">  intro h</span>
+<span class="ln">  have hcol : ∀ y : Bool, ∃ x : Bool, x = y := fun y =&gt; ⟨y, rfl⟩</span>
+<span class="ln">  cases h (fun x y =&gt; x = y) hcol with</span>
+<span class="ln">  | intro x hx =&gt;</span>
+<span class="ln">    cases x with</span>
+<span class="ln">    | false =&gt; exact absurd (hx true) (by decide)</span>
+<span class="ln">    | true =&gt; exact absurd (hx false) (by decide)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>dia008_orden</code> es el nombre que usa el curso de Lean. <code>intro h y</code> hace las líneas 1 y 2, <code>cases h with | intro x hx</code> es la eliminación de ∃ de la línea 3, y <code>⟨x, hx y⟩</code> junta las líneas 4 y 5: <code>hx y</code> es P(a, b) y el par lo convierte en un ∃ con testigo <code>x</code>. En <code>dia008_reciproco</code>, el universo de dos elementos es <code>Bool</code>, con <code>false</code> y <code>true</code> en lugar de 1 y 2, y P es la igualdad. <code>hcol</code> es la línea 10: cada <code>y</code> tiene su <code>x</code>, el mismo <code>y</code>. Si el recíproco valiera, daría un <code>x</code> igual a todos los <code>y</code>. <code>cases x</code> revisa los dos posibles <code>x</code> (línea 12), y en cada uno <code>by decide</code> comprueba que <code>false = true</code> es falso (línea 11).</p></div></section>
+<section><h2>Para practicar</h2><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Los ocho días en Lean, sin instalar nada</h3></div><ol class="steps"><li><span>Abre <a href="https://live.lean-lang.org/" target="_blank" rel="noopener">live.lean-lang.org</a>, el editor de Lean en el navegador. No pide registro.</span></li><li><span>Borra el ejemplo, copia el bloque Lean del día 1 con el botón «Copiar» y pégalo. A la derecha, el panel <i>Lean Infoview</i> debe quedar sin errores.</span></li><li><span>Pon el cursor al final de cada línea de <code>dia001_equivalencia</code> y mira el panel: muestra las suposiciones con su nombre y, después de <code>⊢</code>, lo que falta demostrar. Compáralo con <i>Paso a paso</i> en el laboratorio del día 1.</span></li><li><span>Borra la línea <code>apply Classical.byContradiction</code> y mira el error.</span></li><li><span>Repite con los días 3 y 7. Agrega al final <code>#print axioms dia003_de_morgan_o</code> y <code>#print axioms dia003_de_morgan_y</code>.</span></li></ol><p>Qué observar: el panel de Lean es el mismo que el recuadro «Falta demostrar» del laboratorio. <code>#print axioms</code> dice que <code>dia003_de_morgan_o</code> no usa ningún axioma, mientras que <code>dia003_de_morgan_y</code> usa <code>Classical.choice</code>, que es lo clásico de la línea 2. Sin <code>Classical.byContradiction</code>, la vuelta del día 1 no cierra.</p></div></section>
 <section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Te doy una demostración escrita como tabla de líneas (afirmación | justificación). Las únicas justificaciones válidas son: hipótesis, definición, regla de inferencia (modus ponens, introducción y eliminación de ∧, ∨, ⇒, ¬, ⇔, ∀, ∃, doble negación, tercero excluido) o línea anterior. Revisa línea por línea: dime si alguna justificación no corresponde, si se usa una línea que está dentro de una caja ya cerrada o si falta un paso. No me des la demostración corregida; solo señala el primer error y por qué.
 [pega aquí tu tabla]</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
 <section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué hay matemáticos, los intuicionistas, que no aceptan la doble negación ni el tercero excluido, y qué partes de las soluciones de los días 1, 3, 6 y 7 dejarían de valer para ellos?<small>Pista: busca «lógica intuicionista» y «Brouwer».</small></li><li>¿Quién fue Augusto De Morgan y en qué contexto publicó las leyes que llevan su nombre?<small>Pista: siglo XIX, Londres, «Formal Logic».</small></li><li>¿Qué es la deducción natural y quién la propuso? ¿En qué se parece a las cajas de las tablas formales de este capítulo?<small>Pista: Gentzen y Jaśkowski, 1934; busca también «notación de Fitch».</small></li><li>¿Qué significa en Lean <code>Classical.choice</code>, el axioma que aparece con <code>#print axioms</code>, y por qué de él sale el tercero excluido?<small>Pista: busca «Diaconescu».</small></li></ol></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En cuántas filas de su tabla es falsa una implicación P ⇒ Q?</summary><p>En una sola: P verdadera y Q falsa.</p></details><details><summary>«Si llueve, la calle se moja.» ¿Cuál es su contrarrecíproco?</summary><p>«Si la calle no está mojada, no llovió.»</p></details><details><summary>Niega «todos los cursos tienen laboratorio» sin empezar con «no».</summary><p>«Algún curso no tiene laboratorio.»</p></details><details><summary>¿Qué regla se usa al pasar de ¬¬P a P, y en qué días aparece?</summary><p>La doble negación, la regla clásica: en la vuelta del día 1, en el día 6 y, a través del día 6, en el día 7.</p></details></div></section>
@@ -866,7 +932,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -964,7 +1047,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -1062,7 +1162,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -1160,7 +1277,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -1258,7 +1392,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -1356,7 +1507,24 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();
@@ -1454,7 +1622,139 @@ function tablaUniverso(){
     :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
     +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
     +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
-function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else tablaUniverso();}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
+qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
+qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
+tabla();
+// --- paso a paso
+let pr=0,paso=0;
+const inicio=k=>D.pruebas.slice(0,k).reduce((s,p)=>s+p.pasos.length,0);
+function abiertas(P,i){const r=[];for(let j=0;j<=i;j++){if(!P[j][1])continue;let vive=true;
+  for(let k=j+1;k<=i;k++){if(P[k][0]<P[j][0]||(P[k][1]&&P[k][0]===P[j][0])){vive=false;break;}}
+  if(vive)r.push(j);}return r;}
+function pasos(){
+  const P=D.pruebas[pr].pasos,base=inicio(pr);
+  q('.d-lineas').innerHTML=P.map((s,i)=>'<li class="'+(i>paso?'fut':i===paso?'cur':'')+(s[1]?' abre':'')+'"><span class="d-num">'+(base+i+1)+'</span>'
+    +'<span class="d-barra"></span>'.repeat(s[0])+'<span class="d-txt">'+(i>paso?'· · ·':'<b>'+esc(s[2])+'</b><small>'+esc(s[3])+'</small>')+'</span></li>').join('');
+  const cur=q('.d-lineas li.cur');if(cur){const L=q('.d-lineas');L.scrollTop=Math.max(0,cur.offsetTop-L.offsetTop-L.clientHeight/2);}
+  const s=P[paso],ab=abiertas(P,paso);
+  q('.d-sup').innerHTML=ab.length?ab.map(j=>'<div>'+(base+j+1)+'. '+esc(P[j][2])+'</div>').join(''):'<div>ninguna</div>';
+  q('.d-falta').textContent=s[5];
+  q('.d-lean').innerHTML=s[4]?'<code>'+esc(s[4])+'</code>':'<span class="hint">Esta línea no tiene táctica propia: Lean la hace dentro de otra.</span>';
+  q('.d-just').textContent='Línea '+(base+paso+1)+' de '+(base+P.length)+': '+s[3]+'.';
+  q('.d-ant').disabled=paso===0;q('.d-sig').disabled=paso===P.length-1;}
+q('.d-ant').addEventListener('click',()=>{if(paso>0){paso--;pasos();}});
+q('.d-sig').addEventListener('click',()=>{if(paso<D.pruebas[pr].pasos.length-1){paso++;pasos();}});
+q('.d-fin').addEventListener('click',()=>{paso=D.pruebas[pr].pasos.length-1;pasos();});
+q('.d-ini').addEventListener('click',()=>{paso=0;pasos();});
+const sel=q('.d-prueba');if(sel)sel.addEventListener('change',()=>{pr=+sel.value;paso=0;pasos();});
+pasos();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="01-lab-8"]');if(!raiz)return;
+const D={"vars": [], "tabla": {"modo": "relacion"}, "pruebas": [{"pasos": [[1, true, "∃x ∀y P(x, y)", "Hipótesis", "intro h", "∀y ∃x P(x, y)"], [2, true, "Sea b un elemento cualquiera.", "Generalización: b no aparece en la hipótesis", "intro y", "∃x P(x, b)"], [3, true, "Sea a tal que ∀y P(a, y).", "Eliminación de ∃, línea 1", "cases h with | intro x hx =>", "∃x P(x, b)"], [3, false, "P(a, b)", "Eliminación de ∀, línea 3", "hx y", "∃x P(x, b)"], [3, false, "∃x P(x, b)", "Introducción de ∃, línea 4, con testigo a", "exact ⟨x, hx y⟩", "nada en esta caja"], [2, false, "∃x P(x, b)", "Eliminación de ∃, líneas 3 a 5: la conclusión no menciona a", "", "nada para este b"], [1, false, "∀y ∃x P(x, y)", "Generalización, líneas 2 a 6", "", "nada dentro de la hipótesis"], [0, false, "∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y)", "Introducción de ⇒, líneas 1 a 7", "", "nada: primera parte demostrada"]]}, {"pasos": [[0, false, "Sea el universo {1, 2} y P(x, y) la afirmación «x = y».", "Se elige un caso particular (un contraejemplo)", "fun x y => x = y", "que ∀y ∃x P(x, y) vale"], [0, false, "Para cada y vale P(y, y), así que ∀y ∃x P(x, y) es verdadera.", "Introducción de ∃ con testigo y, y generalización", "fun y => ⟨y, rfl⟩", "que ∃x ∀y P(x, y) no vale"], [0, false, "P(1, 2) es falsa y P(2, 1) es falsa.", "Definición de P en la línea 9", "by decide", "que ∃x ∀y P(x, y) no vale"], [0, false, "Para todo x existe y con ¬P(x, y): ningún x cumple ∀y P(x, y).", "Línea 11, revisando los dos elementos del universo", "cases x with | false … | true …", "pasar a la negación"], [0, false, "∃x ∀y P(x, y) es falsa.", "«Negar cuantificadores» (día 7) dos veces, línea 12", "", "concluir"], [0, false, "En este caso ∀y ∃x P(x, y) es verdadera y ∃x ∀y P(x, y) es falsa: el recíproco falla.", "Líneas 10 y 13, definición de ⇒", "exact absurd (hx true) (by decide)", "nada: queda demostrado"]]}]};
+const q=s=>raiz.querySelector(s),qa=s=>[...raiz.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// --- fórmulas: ~ & | -> <-> y letras mayúsculas
+function parse(src){
+  const s=src.replace(/\s+/g,'');let i=0;
+  const pk=()=>s.startsWith('<->',i)?'iff':s.startsWith('->',i)?'imp':s[i];
+  function iff(){let a=imp();while(pk()==='iff'){i+=3;a={t:'iff',a,b:imp()};}return a;}
+  function imp(){const a=or();if(pk()==='imp'){i+=2;return {t:'imp',a,b:imp()};}return a;}
+  function or(){let a=and();while(pk()==='|'){i++;a={t:'or',a,b:and()};}return a;}
+  function and(){let a=un();while(pk()==='&'){i++;a={t:'and',a,b:un()};}return a;}
+  function un(){const c=pk();
+    if(c==='~'){i++;return {t:'not',a:un()};}
+    if(c==='('){i++;const a=iff();i++;return a;}
+    i++;return {t:'var',n:c};}
+  return iff();}
+function ev(n,e){switch(n.t){case'var':return e[n.n];case'not':return !ev(n.a,e);
+  case'and':return ev(n.a,e)&&ev(n.b,e);case'or':return ev(n.a,e)||ev(n.b,e);
+  case'imp':return !ev(n.a,e)||ev(n.b,e);case'iff':return ev(n.a,e)===ev(n.b,e);}}
+const bonita=s=>s.replace(/<->/g,' ⇔ ').replace(/->/g,' ⇒ ').replace(/&/g,' ∧ ').replace(/\|/g,' ∨ ').replace(/~/g,'¬').replace(/\s+/g,' ').replace(/\( /g,'(').replace(/ \)/g,')').trim();
+const VF=b=>b?'V':'F';
+const filas=()=>{const n=D.vars.length,r=[];for(let i=0;i<(1<<n);i++){const e={};D.vars.forEach((v,j)=>e[v]=!((i>>(n-1-j))&1));r.push(e);}return r;};
+const desc=e=>D.vars.map(v=>v+' = '+VF(e[v])).join(', ');
+// --- pestañas
+qa('.d-tabs button').forEach(b=>b.addEventListener('click',()=>{
+  qa('.d-tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  qa('.d-panel').forEach(p=>p.hidden=p.dataset.p!==b.dataset.p);}));
+// --- la tabla
+const T=D.tabla,out1=q('.d-out1');
+function cabeza(cols){return '<tr>'+D.vars.map(v=>'<th>'+v+'</th>').join('')+cols.map(c=>'<th class="'+(c.off?'off':'')+'">'+esc(c.t)+'</th>').join('')+'</tr>';}
+function tablaEquiv(){
+  const p=T.pares[+q('.d-par').value],A=parse(p.a),B=parse(p.b);let h=cabeza([{t:bonita(p.a)},{t:bonita(p.b)},{t:'¿igual?'}]),malas=[];
+  filas().forEach((e,k)=>{const a=ev(A,e),b=ev(B,e);if(a!==b)malas.push(k);
+    h+='<tr class="'+(a!==b?'mal':'')+'">'+D.vars.map(v=>'<td class="'+(e[v]?'v':'f')+'">'+VF(e[v])+'</td>').join('')
+      +'<td class="'+(a?'v':'f')+'">'+VF(a)+'</td><td class="'+(b?'v':'f')+'">'+VF(b)+'</td><td>'+(a===b?'sí':'no')+'</td></tr>';});
+  q('.d-t').innerHTML=h;const F=filas();
+  out1.innerHTML=malas.length?'<div class="warn">No son equivalentes: difieren en '+(malas.length===1?'la fila ':'las filas ')+malas.map(k=>k+1).join(' y ')+' ('+malas.map(k=>desc(F[k])).join('; ')+').</div><div>Basta una fila distinta para que dos fórmulas no digan lo mismo.</div>'
+    :'<div class="ok">Equivalentes: las dos columnas coinciden en las '+F.length+' filas.</div><div>Una fila por cada forma de dar valores a '+D.vars.join(', ')+': no queda ningún caso sin revisar.</div>';}
+function tablaConsec(){
+  const H=T.hip.map(parse),C=parse(T.concl),act=qa('.d-hips input').map(x=>x.checked);
+  let h=cabeza(T.hip.map((x,i)=>({t:bonita(x),off:!act[i]})).concat([{t:bonita(T.concl)}])),n=0,malas=[];const F=filas();
+  F.forEach((e,k)=>{const hv=H.map(f=>ev(f,e)),todas=hv.every((v,i)=>v||!act[i]),c=ev(C,e);
+    if(todas){n++;if(!c)malas.push(k);}
+    h+='<tr class="'+(todas?(c?'act':'mal'):'')+'">'+D.vars.map(v=>'<td class="'+(e[v]?'v':'f')+'">'+VF(e[v])+'</td>').join('')
+      +hv.map((v,i)=>'<td class="'+(v?'v':'f')+(act[i]?'':' off')+'">'+VF(v)+'</td>').join('')+'<td class="'+(c?'v':'f')+'">'+VF(c)+'</td></tr>';});
+  q('.d-t').innerHTML=h;
+  const usadas=T.hip.filter((x,i)=>act[i]).map(bonita);
+  out1.innerHTML=(usadas.length?'<div>Hipótesis activas: '+usadas.join(' y ')+'. Valen todas en '+n+' de '+F.length+' filas (resaltadas).</div>':'<div>Sin hipótesis: cuentan las '+F.length+' filas.</div>')
+    +(malas.length?'<div class="warn">La conclusión '+bonita(T.concl)+' falla en la fila '+(malas[0]+1)+' ('+desc(F[malas[0]])+'): esa fila es un contraejemplo. Sin esa hipótesis no se puede demostrar.</div>'
+      :'<div class="ok">En todas esas filas vale '+bonita(T.concl)+': es consecuencia de las hipótesis.</div>');}
+let uni=[true,true,false,true,true];
+function tablaUniverso(){
+  const n=+q('.d-n').value;while(uni.length<n)uni.push(true);
+  const xs=uni.slice(0,n),todos=xs.every(Boolean),alguno=xs.some(Boolean),falla=xs.indexOf(false),cumple=xs.indexOf(true);
+  q('.d-uni').innerHTML=n?xs.map((v,i)=>'<button type="button" data-i="'+i+'" class="'+(v?'si':'no')+(i===falla?' testigo':'')+'" aria-label="x'+(i+1)+(v?': cumple P':': no cumple P')+'">x'+(i+1)+(v?' ✓':' ✗')+'</button>').join(''):'<span class="hint">Universo vacío: no hay elementos.</span>';
+  qa('.d-uni button').forEach(b=>b.addEventListener('click',()=>{uni[+b.dataset.i]=!uni[+b.dataset.i];tablaUniverso();}));
+  const f=(t,v)=>'<td style="text-align:left">'+t+'</td><td class="'+(v?'v':'f')+'">'+VF(v)+'</td>';
+  q('.d-t').innerHTML='<tr><th style="text-align:left">Primera ley</th><th></th><th style="text-align:left">Segunda ley</th><th></th></tr>'
+    +'<tr>'+f('¬∀x P(x)',!todos)+f('¬∃x P(x)',!alguno)+'</tr><tr>'+f('∃x ¬P(x)',falla>=0)+f('∀x ¬P(x)',xs.every(v=>!v))+'</tr>';
+  // todas las configuraciones de este tamaño
+  let ok=true;for(let m=0;m<(1<<n);m++){const ys=[...Array(n)].map((_,i)=>!!((m>>i)&1));
+    if((!ys.every(Boolean))!==ys.some(v=>!v)||(!ys.some(Boolean))!==ys.every(v=>!v))ok=false;}
+  out1.innerHTML=(n===0?'<div>Con el universo vacío, «para todo x» es verdadero (no hay quién falle) y «existe x» es falso (no hay quién cumpla).</div>'
+    :falla>=0?'<div>x'+(falla+1)+' no cumple P: es el <b>testigo</b> (marcado) de que no todos cumplen.</div>':'<div>Todos cumplen P: no hay testigo de ∃x ¬P(x).</div>')
+    +(cumple>=0&&n?'<div>x'+(cumple+1)+' cumple P, así que «nadie cumple» es falso.</div>':'')
+    +'<div class="'+(ok?'ok':'warn')+'">En las '+(1<<n)+' formas de marcar '+n+' elemento'+(n===1?'':'s')+', cada ley da el mismo valor a sus dos lados.</div>';}
+let rel=null;
+function tablaRelacion(){
+  const n=+q('.d-n').value;if(!rel||rel.length!==n)rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===1));
+  const filaLlena=rel.findIndex(r=>r.every(Boolean)),cols=[...Array(n)].map((_,j)=>rel.some(r=>r[j]));
+  const A=filaLlena>=0,B=cols.every(Boolean);
+  let h='<tr><th>P(x, y)</th>'+[...Array(n)].map((_,j)=>'<th class="'+(cols[j]?'':'off')+'">y'+(j+1)+'</th>').join('')+'<th>¿fila llena?</th></tr>';
+  rel.forEach((r,i)=>{h+='<tr class="'+(i===filaLlena?'act':'')+'"><th>x'+(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(v?'v':'f')+'"><button type="button" data-i="'+i+'" data-j="'+j+'" aria-label="P(x'+(i+1)+', y'+(j+1)+') '+(v?'verdadera':'falsa')+'">'+(v?'✓':'·')+'</button></td>').join('')+'<td>'+(r.every(Boolean)?'sí':'no')+'</td></tr>';});
+  h+='<tr><th>¿columna con ✓?</th>'+cols.map(c=>'<td class="'+(c?'v':'f')+'">'+(c?'sí':'no')+'</td>').join('')+'<td></td></tr>';
+  q('.d-t').innerHTML=h;
+  qa('.d-t button').forEach(b=>b.addEventListener('click',()=>{rel[+b.dataset.i][+b.dataset.j]=!rel[+b.dataset.i][+b.dataset.j];tablaRelacion();}));
+  out1.innerHTML='<div>∃x ∀y P(x, y), «hay una fila llena»: <b>'+VF(A)+'</b>'+(A?' (la de x'+(filaLlena+1)+', resaltada)':'')+'.</div>'
+    +'<div>∀y ∃x P(x, y), «cada columna tiene un ✓»: <b>'+VF(B)+'</b>.</div>'
+    +(A?'<div class="ok">Hay una fila llena, así que cada columna tiene su ✓ en esa fila: la primera implica la segunda.</div>'
+      :B?'<div class="warn">Cada columna tiene un ✓, pero ninguna fila está llena: esta cuadrícula es un contraejemplo del recíproco.</div>'
+      :'<div>Ninguna de las dos vale. Prueba a llenar una fila, o a poner un ✓ en cada columna sin llenar ninguna fila.</div>');}
+q('.d-diag')&&q('.d-diag').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>i===j));tablaRelacion();});
+q('.d-vaciar')&&q('.d-vaciar').addEventListener('click',()=>{const n=+q('.d-n').value;rel=[...Array(n)].map(()=>Array(n).fill(false));tablaRelacion();});
+function tabla(){if(T.modo==='equiv')tablaEquiv();else if(T.modo==='consec')tablaConsec();else if(T.modo==='relacion')tablaRelacion();else tablaUniverso();}
 qa('.d-par,.d-n').forEach(x=>x.addEventListener('change',tabla));
 qa('.d-hips input').forEach(x=>x.addEventListener('change',tabla));
 tabla();

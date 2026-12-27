@@ -4,7 +4,7 @@ Una demostración por día durante un año, en orden: cada una usa solo las ante
 
 **Ver en línea:** https://aaramirez.github.io/365-demostraciones-tomo-1/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido tiene los 365 días, y el capítulo 1 ya tiene las soluciones de los días 1 a 7 (piloto), cada una con figura, laboratorio, demostración formal y versión en Lean.
+Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido tiene los 365 días, y el capítulo 1 ya tiene las soluciones de los días 1 a 8, cada una con figura, laboratorio, demostración formal y versión en Lean.
 
 | # | Capítulo |
 |---|---|

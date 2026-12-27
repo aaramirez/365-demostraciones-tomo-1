@@ -703,7 +703,7 @@ Teoría de apoyo: Encaje de Skorokhod, paseo interpolado, convergencia débil en
 
 # Las reglas · días 1 a 8
 
-*Antes de demostrar algo hay que saber qué cuenta como demostración. Este capítulo fija las reglas del juego (proposiciones, conectivos, cuantificadores, reglas de inferencia) y con ellas resuelve los días 1 a 7, del contrarrecíproco a la negación de un «para todo». Cada solución viene en cuatro capas: una figura, un laboratorio, la lista formal y la versión en Lean, que comprueba una computadora.*
+*Antes de demostrar algo hay que saber qué cuenta como demostración. Este capítulo fija las reglas del juego (proposiciones, conectivos, cuantificadores, reglas de inferencia) y con ellas resuelve los días 1 a 8, del contrarrecíproco al orden de los cuantificadores. Cada solución viene en cuatro capas: una figura, un laboratorio, la lista formal y la versión en Lean, que comprueba una computadora.*
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/365-demostraciones-tomo-1/01-las-reglas.html.
 
@@ -1368,11 +1368,77 @@ theorem dia007_no_existe {α : Type} (P : α → Prop) : (¬∃ x, P x) ↔ ∀ 
 
 ### Día 8. El orden de los cuantificadores
 
-La solución del día 8 todavía no está escrita: este piloto llega hasta el día 7.
+**Visual.**
+
+*Diagrama: **Una fila llena contra una marca por columna.** Cada casilla dice si vale P(x, y). A la izquierda, la fila de x2 está llena: ese x sirve para todos los y, y por eso cada columna tiene su marca. A la derecha, con la diagonal «x = y», cada columna tiene su marca, pero ninguna fila está llena: el recíproco falla.* ([ver el diagrama](https://aaramirez.github.io/365-demostraciones-tomo-1/01-las-reglas.html#01-dia-8))
+
+Escribe P(x, y) en una cuadrícula: filas para los x, columnas para los y, y una marca donde P vale. ∃x ∀y P(x, y) dice que **una fila está llena**: hay un x que sirve para todos los y a la vez. ∀y ∃x P(x, y) dice algo más débil, que **cada columna tiene alguna marca**: para cada y hay un x, que puede cambiar de una columna a otra. Una fila llena pone una marca en cada columna, así que la primera implica la segunda. Al revés no: «toda persona tiene una madre» (cada columna tiene su marca) no dice que «hay alguien que es madre de todos» (una fila llena). En la cuadrícula, la diagonal es el contraejemplo. El orden de los cuantificadores importa, y vuelve con fuerza en el análisis: la continuidad uniforme se distingue de la continuidad solo en que pone el ∃δ antes del ∀x.
+
+**Interactiva.**
+
+> **Laboratorio interactivo: Filas llenas y columnas con marca**
+>
+> Toca casillas para cambiar P(x, y). Llena una fila y mira las columnas; después arma la diagonal y busca otra cuadrícula que también sea un contraejemplo.
+>
+> Toca una casilla para cambiar si P(x, y) vale (✓) o no (·).
+>
+> Las filas son los x y las columnas los y. Al empezar, la fila de x2 está llena.
+>
+> Se usa en la página: https://aaramirez.github.io/365-demostraciones-tomo-1/01-las-reglas.html#01-lab-8
+
+**Formal.**
+
+**∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y)**
+
+| Línea | Afirmación | Justificación |
+|---|---|---|
+| 1 | │ ∃x ∀y P(x, y) | Hipótesis |
+| 2 | │ │ Sea b un elemento cualquiera. | Generalización: b no aparece en la hipótesis |
+| 3 | │ │ │ Sea a tal que ∀y P(a, y). | Eliminación de ∃, línea 1 |
+| 4 | │ │ │ P(a, b) | Eliminación de ∀, línea 3 |
+| 5 | │ │ │ ∃x P(x, b) | Introducción de ∃, línea 4, con testigo a |
+| 6 | │ │ ∃x P(x, b) | Eliminación de ∃, líneas 3 a 5: la conclusión no menciona a |
+| 7 | │ ∀y ∃x P(x, y) | Generalización, líneas 2 a 6 |
+| 8 | ∃x ∀y P(x, y) ⇒ ∀y ∃x P(x, y) | Introducción de ⇒, líneas 1 a 7 |
+
+**El recíproco es falso**
+
+| Línea | Afirmación | Justificación |
+|---|---|---|
+| 9 | Sea el universo {1, 2} y P(x, y) la afirmación «x = y». | Se elige un caso particular (un contraejemplo) |
+| 10 | Para cada y vale P(y, y), así que ∀y ∃x P(x, y) es verdadera. | Introducción de ∃ con testigo y, y generalización |
+| 11 | P(1, 2) es falsa y P(2, 1) es falsa. | Definición de P en la línea 9 |
+| 12 | Para todo x existe y con ¬P(x, y): ningún x cumple ∀y P(x, y). | Línea 11, revisando los dos elementos del universo |
+| 13 | ∃x ∀y P(x, y) es falsa. | «Negar cuantificadores» (día 7) dos veces, línea 12 |
+| 14 | En este caso ∀y ∃x P(x, y) es verdadera y ∃x ∀y P(x, y) es falsa: el recíproco falla. | Líneas 10 y 13, definición de ⇒ |
+
+La primera parte no usa nada clásico. En la línea 6, la eliminación de ∃ deja salir ∃x P(x, b) de la caja porque esa conclusión no menciona a. En la segunda parte, el día 7 convierte «no existe x que cumpla para todo y» en «para todo x existe un y que falla», que es lo que se revisa en la línea 12.
+
+**En Lean.**
+
+```
+theorem dia008_orden {α β : Type} (P : α → β → Prop) :
+    (∃ x, ∀ y, P x y) → ∀ y, ∃ x, P x y := by
+  intro h y
+  cases h with
+  | intro x hx => exact ⟨x, hx y⟩
+
+theorem dia008_reciproco :
+    ¬ ∀ P : Bool → Bool → Prop, (∀ y, ∃ x, P x y) → ∃ x, ∀ y, P x y := by
+  intro h
+  have hcol : ∀ y : Bool, ∃ x : Bool, x = y := fun y => ⟨y, rfl⟩
+  cases h (fun x y => x = y) hcol with
+  | intro x hx =>
+    cases x with
+    | false => exact absurd (hx true) (by decide)
+    | true => exact absurd (hx false) (by decide)
+```
+
+`dia008_orden` es el nombre que usa el curso de Lean. `intro h y` hace las líneas 1 y 2, `cases h with | intro x hx` es la eliminación de ∃ de la línea 3, y `⟨x, hx y⟩` junta las líneas 4 y 5: `hx y` es P(a, b) y el par lo convierte en un ∃ con testigo `x`. En `dia008_reciproco`, el universo de dos elementos es `Bool`, con `false` y `true` en lugar de 1 y 2, y P es la igualdad. `hcol` es la línea 10: cada `y` tiene su `x`, el mismo `y`. Si el recíproco valiera, daría un `x` igual a todos los `y`. `cases x` revisa los dos posibles `x` (línea 12), y en cada uno `by decide` comprueba que `false = true` es falso (línea 11).
 
 ## Para practicar
 
-### Práctica (en el navegador): Los siete días en Lean, sin instalar nada
+### Práctica (en el navegador): Los ocho días en Lean, sin instalar nada
 
 1. Abre [live.lean-lang.org](https://live.lean-lang.org/), el editor de Lean en el navegador. No pide registro.
 2. Borra el ejemplo, copia el bloque Lean del día 1 con el botón «Copiar» y pégalo. A la derecha, el panel *Lean Infoview* debe quedar sin errores.
